@@ -73,7 +73,7 @@ class DAL:
         # where to parse the files -- None means koncurrent's shared default, serial unless configured otherwise
         # set these before iterating to override, e.g. dal.executor = ThreadPoolExecutor(4)
         self.executor: Executor | None = None
-        self.buffersize: int | None = None  # None: twice the executor's number of workers, or 1 when running serially
+        self.buffersize: koncurrent.BufferSize = 'auto'
 
     def raw_entries(self) -> Generator[Json | Exception, None, None]:
         with koncurrent.map_results(
